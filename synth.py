@@ -18,3 +18,10 @@ def play(x, name='out.wav', peak=0.3):
 
 def freq(note):
     return 440 * 2 ** ((note-69) / 12)
+
+def fade(x, seconds=0.01):
+    y = np.array(x, dtype=float)
+    n = int(seconds * RATE)
+    y[:n] *= np.linspace(0, 1, n)
+    y[-n:] *= np.linspace(1, 0, n)
+    return y

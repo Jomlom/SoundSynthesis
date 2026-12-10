@@ -39,18 +39,10 @@ def triangle(freq, seconds):
 
 # play(triangle(freq(57), 1))
 
-# sounds = [
-#     np.sin(2 * np.pi * freq(57) * clock(1)),
-#     triangle(freq(57), 1),
-#     square(freq(57), 1),
-#     saw(freq(57), 1),
-# ]
-# play(np.concatenate(sounds))
-
-play(np.concatenate([additive(110, 0.5, {k: 1 / k for k in range(1, n + 1)}) for n in range(1,
-17)]))
-
-t = clock(3)
-sweep = 200 * (20 ** (t / 3))
-phase = np.cumsum(sweep) / RATE
-play(2 * (phase % 1) - 1)
+sounds = [
+    np.sin(2 * np.pi * freq(57) * clock(1)),
+    triangle(freq(57), 1),
+    square(freq(57), 1),
+    saw(freq(57), 1),
+]
+play(np.concatenate(sounds))
